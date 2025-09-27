@@ -5,197 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Prompt Gallery</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Import classic serif and clean sans-serif fonts */
-        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap');
-        body {
-            font-family: 'Lato', sans-serif;
-            background-color: #f8f9fa; /* Off-white background */
-            transition: background-color 0.3s ease;
-        }
-        body.dark {
-            background-color: #1c1c1e; /* Dark gray background */
-            color: #e0e0e0;
-        }
-        h1, h2, h3 {
-            font-family: 'Lora', serif;
-        }
-        .tab-button {
-            background-color: #e9ecef;
-            color: #495057;
-            transition: background-color 0.2s, color 0.2s;
-            border: 1px solid #dee2e6;
-        }
-        .tab-button.active {
-            background-color: #343a40;
-            color: #ffffff;
-        }
-        .card {
-            background-color: #ffffff;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s, box-shadow 0.3s;
-            border: 1px solid #dee2e6; /* Subtle border */
-        }
-        .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-        .copy-button {
-            background-color: #495057;
-            transition: background-color 0.3s, transform 0.2s;
-        }
-        .copy-button:hover {
-            background-color: #343a40;
-            transform: scale(1.02);
-        }
-        .dark .tab-button {
-            background-color: #333333;
-            color: #b0b0b0;
-            border-color: #444444;
-        }
-        .dark .tab-button.active {
-            background-color: #e0e0e0;
-            color: #1c1c1e;
-        }
-        .dark .card {
-            background-color: #2c2c2e;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-            border-color: #444444;
-        }
-        .dark .copy-button {
-            background-color: #555555;
-            color: #ffffff;
-        }
-        .dark .copy-button:hover {
-            background-color: #666666;
-        }
-        .dark .bg-gray-50 {
-            background-color: #3a3a3c;
-        }
-        .dark .text-gray-700 {
-            color: #d0d0d0;
-        }
-        .dark .text-gray-600 {
-            color: #a0a0a0;
-        }
-        .theme-switch {
-            width: 48px;
-            height: 28px;
-            background-color: #ccc;
-            border-radius: 14px;
-            position: relative;
-            cursor: pointer;
-            transition: background-color 0.4s;
-        }
-        .theme-switch::after {
-            content: '';
-            width: 24px;
-            height: 24px;
-            background-color: #fff;
-            border-radius: 50%;
-            position: absolute;
-            top: 2px;
-            left: 2px;
-            transition: transform 0.4s;
-        }
-        .theme-switch.dark-active {
-            background-color: #e0e0e0;
-        }
-        .theme-switch.dark-active::after {
-            background-color: #4a5568;
-            transform: translateX(20px);
-        }
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 100;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0, 0, 0, 0.4);
-            justify-content: center;
-            align-items: center;
-        }
-        .modal-content {
-            background-color: #ffffff;
-            padding: 32px;
-            border-radius: 12px;
-            width: 90%;
-            max-width: 500px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            position: relative;
-        }
-        .modal-content.dark {
-            background-color: #2d3748;
-        }
-        .close-button {
-            position: absolute;
-            top: 10px;
-            right: 15px;
-            font-size: 24px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .dark nav {
-            background-color: #2c2c2e;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-        }
-        .dark nav button {
-            color: #e2e8f0;
-        }
-        .dark nav button:hover {
-            color: #a0aec0;
-        }
-        .dark header h1 {
-            color: #e0e0e0;
-        }
-        .dark header p {
-            color: #a0a0a0;
-        }
-        .dark .text-gray-800 {
-            color: #d0d0d0;
-        }
-        .dark .text-gray-500 {
-            color: #a0a0a0;
-        }
-        /* New slider styles */
-        .slider-container {
-            position: relative;
-            overflow: hidden;
-        }
-        .slider-image {
-            width: 100%;
-            height: auto;
-            object-fit: cover;
-        }
-        .slider-nav-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background-color: rgba(0, 0, 0, 0.5);
-            color: white;
-            border: none;
-            padding: 8px;
-            cursor: pointer;
-            z-index: 10;
-        }
-        .slider-nav-btn:hover {
-            background-color: rgba(0, 0, 0, 0.8);
-        }
-        .slider-prev-btn {
-            left: 0;
-            border-top-right-radius: 8px;
-            border-bottom-right-radius: 8px;
-        }
-        .slider-next-btn {
-            right: 0;
-            border-top-left-radius: 8px;
-            border-bottom-left-radius: 8px;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-gray-100 min-h-screen flex flex-col items-center p-6">
 
@@ -218,7 +28,7 @@
     </header>
     
     <!-- Main Tabs for content sections -->
-    <div id="main-tabs-container" class="w-full max-w-5xl flex justify-center space-x-1 mb-2">
+    <div id="main-tabs-container" class="w-full max-w-5xl flex justify-center space-x-4 mb-2">
         <button id="main-trending-tab" class="px-7 py-3 rounded-full font-medium tab-button active" onclick="showSection('trending')">
             Trending
         </button>
@@ -232,8 +42,6 @@
 
     <!-- Main Content Container -->
     <main id="main-content" class="w-full max-w-5xl">
-
-        <!-- Trending Section (Default) -->
         <section id="trending-section" class="w-full mx-auto flex flex-col items-center p-4">
             
             <!-- Trending Images Section -->
@@ -452,7 +260,6 @@
                         </div>
                     </div>
                 </div>
-
                                                <!-- Trending Image Card 8 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_8/Image-1.png", "./Assets/Trending/Card_8/Image-2.png"]'>
                     <div class="slider-container">
@@ -482,8 +289,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                               <!-- Trending Image Card 9 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_9/Image-1.png", "./Assets/Trending/Card_9/Image-2.png"]'>
                     <div class="slider-container">
@@ -514,8 +319,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                               <!-- Trending Image Card 10(Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_10/Image-1.png", "./Assets/Trending/Card_10/Image-2.png"]'>
                     <div class="slider-container">
@@ -545,8 +348,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                               <!-- Trending Image Card 11 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_11/Image-1.png", "./Assets/Trending/Card_11/Image-2.png"]'>
                     <div class="slider-container">
@@ -577,8 +378,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                               <!-- Trending Image Card 12 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_12/Image-1.png", "./Assets/Trending/Card_12/Image-2.png"]'>
                     <div class="slider-container">
@@ -609,8 +408,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                               <!-- Trending Image Card 13 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_13/Image-1.png", "./Assets/Trending/Card_13/Image-2.png"]'>
                     <div class="slider-container">
@@ -641,8 +438,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                               <!-- Trending Image Card 14 -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_14/Image-1.png", "./Assets/Trending/Card_14/Image-2.png"]'>
                     <div class="slider-container">
@@ -672,8 +467,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                               <!-- Trending Image Card 15 -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_15/Image-1.png", "./Assets/Trending/Card_15/Image-2.png"]'>
                     <div class="slider-container">
@@ -703,8 +496,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                               <!-- Trending Image Card 16 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_16/Image-1.png", "./Assets/Trending/Card_16/Image-2.png"]'>
                     <div class="slider-container">
@@ -734,8 +525,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                               <!-- Trending Image Card 17 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_17/Image-1.png", "./Assets/Trending/Card_17/Image-2.png"]'>
                     <div class="slider-container">
@@ -765,8 +554,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                               <!-- Trending Image Card 18 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_18/Image-1.png", "./Assets/Trending/Card_18/Image-2.png"]'>
                     <div class="slider-container">
@@ -796,8 +583,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                                               <!-- Trending Image Card 19 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_19/Image-1.png", "./Assets/Trending/Card_19/Image-2.png"]'>
                     <div class="slider-container">
@@ -827,7 +612,6 @@
                         </div>
                     </div>
                 </div>
-
                                                                               <!-- Trending Image Card 20 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_20/Image-1.png", "./Assets/Trending/Card_20/Image-2.png"]'>
                     <div class="slider-container">
@@ -857,7 +641,6 @@
                         </div>
                     </div>
                 </div>
-
                                                                               <!-- Trending Image Card 21 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_21/Image-1.png", "./Assets/Trending/Card_21/Image-2.png"]'>
                     <div class="slider-container">
@@ -887,7 +670,6 @@
                         </div>
                     </div>
                 </div>
-
                                                                               <!-- Trending Image Card 22 -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_22/Image-1.png", "./Assets/Trending/Card_22/Image-2.png"]'>
                     <div class="slider-container">
@@ -917,8 +699,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                                               <!-- Trending Image Card 23 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_23/Image-1.png", "./Assets/Trending/Card_23/Image-2.png"]'>
                     <div class="slider-container">
@@ -948,8 +728,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                                               <!-- Trending Image Card 24 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_24/Image-1.png", "./Assets/Trending/Card_24/Image-2.png"]'>
                     <div class="slider-container">
@@ -979,7 +757,6 @@
                         </div>
                     </div>
                 </div>
-
                                                                               <!-- Trending Image Card 25 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_25/Image-1.png", "./Assets/Trending/Card_25/Image-2.png"]'>
                     <div class="slider-container">
@@ -1009,8 +786,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                                               <!-- Trending Image Card 26 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_26/Image-1.png", "./Assets/Trending/Card_26/Image-2.png"]'>
                     <div class="slider-container">
@@ -1041,7 +816,6 @@
                         </div>
                     </div>
                 </div>
-
                                                                               <!-- Trending Image Card 27 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_27/Image-1.png", "./Assets/Trending/Card_27/Image-2.png"]'>
                     <div class="slider-container">
@@ -1071,8 +845,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                                               <!-- Trending Image Card 28 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_28/Image-1.png", "./Assets/Trending/Card_28/Image-2.png"]'>
                     <div class="slider-container">
@@ -1102,8 +874,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                                               <!-- Trending Image Card 29 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_29/Image-1.png", "./Assets/Trending/Card_29/Image-2.png"]'>
                     <div class="slider-container">
@@ -1133,8 +903,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                                               <!-- Trending Image Card 30 (Girl) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_30/Image-1.png", "./Assets/Trending/Card_30/Image-2.png"]'>
                     <div class="slider-container">
@@ -1164,39 +932,6 @@
                         </div>
                     </div>
                 </div>
-
-                                                                              <!-- Trending Image Card 31 (Girl) -->
-                <!-- <div class="card overflow-hidden" data-category="all girls" data-page="1" data-images='["./Assets/Trending/Card_8/Image-1.png", "./Assets/Trending/Card_8/Image-2.png"]'>
-                    <div class="slider-container">
-                        <img class="slider-image w-full h-auto object-cover" src="./Assets/Trending/Card_8/Image-1.png" alt="Trending Girl">
-                        <button class="slider-nav-btn slider-prev-btn" onclick="prevSlide(this)">&#10094;</button>
-                        <button class="slider-nav-btn slider-next-btn" onclick="nextSlide(this)">&#10095;</button>
-                    </div>
-                    <div class="p-5 flex flex-col h-full">
-                        <p class="text-sm text-gray-500 font-medium mb-2">Prompt:</p>
-                        <div class="text-sm text-gray-700 leading-relaxed bg-gray-50 p-3 rounded-lg flex-grow overflow-y-auto max-h-24" data-full-prompt="A young woman with a vibrant, neon-lit hairstyle and futuristic glasses, posing in a bustling city at night. Trending, cyberpunk portrait, glowing lights, high contrast, sharp details.">
-                            A 1/7 scale figurine of (the character in the picture), hyper-realistic, displayed inside a sleek glass display case with LED strips highlighting it. The figurine stands on its acrylic base among other detailed collectible figures. The real-life person from the picture, dressed the same, kneels in front of the case, carefully wiping the glass with a microfiber cloth. The studio has a premium collector’s vibe, with clean white walls, spotlights, and rows of neatly arranged toy collections.
-                        </div>
-                        <button onclick="copyPrompt(this)" class="copy-button text-white font-medium py-2 px-4 rounded-lg shadow-sm w-full mt-4">
-                        Copy Prompt
-                        </button>
-                        
-                        <div class="flex justify-center space-x-6 mt-4 pt-4">
-                            <button onclick="openInAiPlatform(this, 'gemini')" aria-label="Gemini">
-                                <img src="https://img.icons8.com/?size=100&id=rnK88i9FvAFO&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                            <button onclick="openInAiPlatform(this, 'chatgpt')" aria-label="ChatGPT">
-                                <img src="https://img.icons8.com/?size=100&id=ka3InxFU3QZa&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                            <button onclick="openInAiPlatform(this, 'perplexity')" aria-label="Perplexity">
-                                <img src="https://img.icons8.com/?size=100&id=5WrDC03cg9ua&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                        </div>
-                    </div>
-                </div> -->
-
-
-                
             </div>
             
             <!-- Pagination for Trending -->
@@ -1646,8 +1381,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                             <!-- Another Card for a Girl-6 (new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_6/Image-1.png", "./Assets/Image/Owmen/Card_Women_6/Image-2.png"]'>
                     <div class="slider-container">
@@ -1677,8 +1410,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                             <!-- Another Card for a Girl-7 (new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_7/Image-1.png", "./Assets/Image/Owmen/Card_Women_7/Image-2.png"]'>
                     <div class="slider-container">
@@ -1708,8 +1439,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                             <!-- Another Card for a Girl-8 (new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_8/Image-1.png", "./Assets/Image/Owmen/Card_Women_8/Image-2.png"]'>
                     <div class="slider-container">
@@ -1739,7 +1468,6 @@
                         </div>
                     </div>
                 </div>
-
                                                                             <!-- Another Card for a Girl-9 (new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_9/Image-1.png", "./Assets/Image/Owmen/Card_Women_9/Image-2.png"]'>
                     <div class="slider-container">
@@ -1769,9 +1497,6 @@
                         </div>
                     </div>
                 </div>
-            
-
-
                                                                                             <!-- Another Card for a Girl-10(new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_10/Image-1.png", "./Assets/Image/Owmen/Card_Women_10/Image-2.png"]'>
                     <div class="slider-container">
@@ -1801,8 +1526,6 @@
                         </div>
                     </div>
                 </div>
-
-                
                                                                                             <!-- Another Card for a Girl-11(new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_11/Image-1.png", "./Assets/Image/Owmen/Card_Women_11/Image-2.png"]'>
                     <div class="slider-container">
@@ -1832,9 +1555,6 @@
                         </div>
                     </div>
                 </div>
-
-
-                
                                                                                             <!-- Another Card for a Girl-12(new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_12/Image-1.png", "./Assets/Image/Owmen/Card_Women_12/Image-2.png"]'>
                     <div class="slider-container">
@@ -1864,10 +1584,6 @@
                         </div>
                     </div>
                 </div>
-
-
-
-                
                                                                                             <!-- Another Card for a Girl-13(new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_13/Image-1.png", "./Assets/Image/Owmen/Card_Women_13/Image-2.png"]'>
                     <div class="slider-container">
@@ -1897,10 +1613,6 @@
                         </div>
                     </div>
                 </div>
-
-
-
-                
                                                                                             <!-- Another Card for a Girl-14(new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_14/Image-1.png", "./Assets/Image/Owmen/Card_Women_14/Image-2.png"]'>
                     <div class="slider-container">
@@ -1930,9 +1642,6 @@
                         </div>
                     </div>
                 </div>
-
-
-                
                                                                                             <!-- Another Card for a Girl-15(new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_15/Image-1.png", "./Assets/Image/Owmen/Card_Women_15/Image-2.png"]'>
                     <div class="slider-container">
@@ -1962,10 +1671,6 @@
                         </div>
                     </div>
                 </div>
-
-
-
-                
                                                                                             <!-- Another Card for a Girl-16(new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_16/Image-1.png", "./Assets/Image/Owmen/Card_Women_16/Image-2.png"]'>
                     <div class="slider-container">
@@ -1995,7 +1700,6 @@
                         </div>
                     </div>
                 </div>
-
                                                <!-- Another Card for a Girl-17(new) -->
                                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_17/Image-1.png", "./Assets/Image/Owmen/Card_Women_17/Image-2.png"]'>
                     <div class="slider-container">
@@ -2025,8 +1729,7 @@
                         </div>
                     </div>
                 </div>
-            
-
+        
                                                <!-- Another Card for a Girl-18(new) -->
                                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_18/Image-1.png", "./Assets/Image/Owmen/Card_Women_18/Image-2.png"]'>
                     <div class="slider-container">
@@ -2056,8 +1759,6 @@
                         </div>
                     </div>
                 </div>
-
-
                                                                  <!-- Another Card for a Girl-19(new) -->
                                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_19/Image-1.png", "./Assets/Image/Owmen/Card_Women_19/Image-2.png"]'>
                     <div class="slider-container">
@@ -2088,8 +1789,7 @@
                     </div>
                 </div>
 
-
-                                                                                 <!-- Another Card for a Girl-20(new) -->
+                                                    <!-- Another Card for a Girl-20(new) -->
                                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_20/Image-1.png", "./Assets/Image/Owmen/Card_Women_20/Image-2.png"]'>
                     <div class="slider-container">
                         <img class="slider-image w-full h-auto object-cover" src="./Assets/Image/Owmen/Card_Women_20/Image-1.png" alt="Girl in a Cafe">
@@ -2118,9 +1818,7 @@
                         </div>
                     </div>
                 </div>
-
-
-                                                                                                         <!-- Another Card for a Girl-21(new) -->
+                                                                                 <!-- Another Card for a Girl-21(new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_21/Image-1.png", "./Assets/Image/Owmen/Card_Women_21/Image-2.png"]'>
                     <div class="slider-container">
                         <img class="slider-image w-full h-auto object-cover" src="./Assets/Image/Owmen/Card_Women_21/Image-1.png" alt="Girl in a Cafe">
@@ -2149,11 +1847,7 @@
                         </div>
                     </div>
                 </div>
-            
-
-
-
-                                                                                                                <!-- Another Card for a Girl-22(new) -->
+                                                                                                         <!-- Another Card for a Girl-22(new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_22/Image-1.png", "./Assets/Image/Owmen/Card_Women_22/Image-2.png"]'>
                     <div class="slider-container">
                         <img class="slider-image w-full h-auto object-cover" src="./Assets/Image/Owmen/Card_Women_22/Image-1.png" alt="Girl in a Cafe">
@@ -2162,10 +1856,8 @@
                     </div>
                     <div class="p-5 flex flex-col h-full">
                         <p class="text-sm text-gray-500 font-medium mb-2">Prompt:</p>
-                        <div class="text-sm text-gray-700 leading-relaxed bg-gray-50 p-3 rounded-lg flex-grow overflow-y-auto max-h-24" data-full-prompt="Create A 4K 
-Hyper-realistic full-body fashion portrait of a stylish 21 years old girl leaning casually on a dark urban railing. Voluminous dark brown hair, [Use face with accurate 100%], round black sunglasses. Wearing a black short-sleeve button-up shirt with a smart, coordinated full-body look. Confident, relaxed pose. reference image for facial Use uploaded image for face reference and ensure 100% Mid shot">
-                            Create A 4K 
-Hyper-realistic full-body fashion portrait of a stylish 21 years old girl leaning casually on a dark urban railing. Voluminous dark brown hair, [Use face with accurate 100%], round black sunglasses. Wearing a black short-sleeve button-up shirt with a smart, coordinated full-body look. Confident, relaxed pose. reference image for facial Use uploaded image for face reference and ensure 100% Mid shot.
+                        <div class="text-sm text-gray-700 leading-relaxed bg-gray-50 p-3 rounded-lg flex-grow overflow-y-auto max-h-24" data-full-prompt="Create A 4K Hyper-realistic full-body fashion portrait of a stylish 21 years old girl leaning casually on a dark urban railing. Voluminous dark brown hair, [Use face with accurate 100%], round black sunglasses. Wearing a black short-sleeve button-up shirt with a smart, coordinated full-body look. Confident, relaxed pose. reference image for facial Use uploaded image for face reference and ensure 100% Mid shot">
+                            Create A 4K Hyper-realistic full-body fashion portrait of a stylish 21 years old girl leaning casually on a dark urban railing. Voluminous dark brown hair, [Use face with accurate 100%], round black sunglasses. Wearing a black short-sleeve button-up shirt with a smart, coordinated full-body look. Confident, relaxed pose. reference image for facial Use uploaded image for face reference and ensure 100% Mid shot.
                         </div>
                         <button onclick="copyPrompt(this)" class="copy-button text-white font-medium py-2 px-4 rounded-lg shadow-sm w-full mt-4">
                             Copy Prompt
@@ -2184,10 +1876,7 @@ Hyper-realistic full-body fashion portrait of a stylish 21 years old girl leanin
                         </div>
                     </div>
                 </div>
-            
-
-
-                                                                                                                <!-- Another Card for a Girl-23(new) -->
+                                                                                                        <!-- Another Card for a Girl-23(new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_23/Image-1.png", "./Assets/Image/Owmen/Card_Women_23/Image-2.png"]'>
                     <div class="slider-container">
                         <img class="slider-image w-full h-auto object-cover" src="./Assets/Image/Owmen/Card_Women_23/Image-1.png" alt="Girl in a Cafe">
@@ -2216,11 +1905,7 @@ Hyper-realistic full-body fashion portrait of a stylish 21 years old girl leanin
                         </div>
                     </div>
                 </div>
-            
-
-
-
-                                                                                                                <!-- Another Card for a Girl-24(new) -->
+                                                                                                          <!-- Another Card for a Girl-24(new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_24/Image-1.png", "./Assets/Image/Owmen/Card_Women_24/Image-2.png"]'>
                     <div class="slider-container">
                         <img class="slider-image w-full h-auto object-cover" src="./Assets/Image/Owmen/Card_Women_24/Image-1.png" alt="Girl in a Cafe">
@@ -2249,10 +1934,7 @@ Hyper-realistic full-body fashion portrait of a stylish 21 years old girl leanin
                         </div>
                     </div>
                 </div>
-            
-
-
-                                                                                                                             <!-- Another Card for a Girl-25(new) -->
+                                                                                                                  <!-- Another Card for a Girl-25(new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_25/Image-1.png", "./Assets/Image/Owmen/Card_Women_25/Image-2.png"]'>
                     <div class="slider-container">
                         <img class="slider-image w-full h-auto object-cover" src="./Assets/Image/Owmen/Card_Women_25/Image-1.png" alt="Girl in a Cafe">
@@ -2281,9 +1963,7 @@ Hyper-realistic full-body fashion portrait of a stylish 21 years old girl leanin
                         </div>
                     </div>
                 </div>
-            
-
-                                                                                                                             <!-- Another Card for a Girl-26(new) -->
+                                                                                                            <!-- Another Card for a Girl-26(new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_26/Image-1.png", "./Assets/Image/Owmen/Card_Women_26/Image-2.png"]'>
                     <div class="slider-container">
                         <img class="slider-image w-full h-auto object-cover" src="./Assets/Image/Owmen/Card_Women_26/Image-1.png" alt="Girl in a Cafe">
@@ -2312,10 +1992,8 @@ Hyper-realistic full-body fashion portrait of a stylish 21 years old girl leanin
                         </div>
                     </div>
                 </div>
-            
 
-
-                                                                                                                             <!-- Another Card for a Girl-27(new) -->
+                                                                                                                         <!-- Another Card for a Girl-27(new) -->
                 <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_27/Image-1.png", "./Assets/Image/Owmen/Card_Women_27/Image-2.png"]'>
                     <div class="slider-container">
                         <img class="slider-image w-full h-auto object-cover" src="./Assets/Image/Owmen/Card_Women_27/Image-1.png" alt="Girl in a Cafe">
@@ -2344,168 +2022,6 @@ Hyper-realistic full-body fashion portrait of a stylish 21 years old girl leanin
                         </div>
                     </div>
                 </div>
-            
-
-                                                                                                                             <!-- Another Card for a Girl-28(new) -->
-                <!-- <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_10/Image-1.png", "./Assets/Image/Owmen/Card_Women_10/Image-2.png"]'>
-                    <div class="slider-container">
-                        <img class="slider-image w-full h-auto object-cover" src="./Assets/Image/Owmen/Card_Women_10/Image-1.png" alt="Girl in a Cafe">
-                        <button class="slider-nav-btn slider-prev-btn" onclick="prevSlide(this)">&#10094;</button>
-                        <button class="slider-nav-btn slider-next-btn" onclick="nextSlide(this)">&#10095;</button>
-                    </div>
-                    <div class="p-5 flex flex-col h-full">
-                        <p class="text-sm text-gray-500 font-medium mb-2">Prompt:</p>
-                        <div class="text-sm text-gray-700 leading-relaxed bg-gray-50 p-3 rounded-lg flex-grow overflow-y-auto max-h-24" data-full-prompt="Create a cinematic high defination photo of me in turkey with a panoramic city hot air balloons in the air in the background. The shot should be taken from a dramatic low angle. The woman is wearing a long, flowing silk ball gown with a huge trail spreading outward in the wind, filling the foreground. The s sky is sunset orange with balloons around, adding a dreamy, magical atmosphere. Capture the elegance, grandeur, and fairytale-like romance of the moment keep my face as it is no alteration high defination picture.">
-                            Create a cinematic high defination photo of me in turkey with a panoramic city hot air balloons in the air in the background. The shot should be taken from a dramatic low angle. The woman is wearing a long, flowing silk ball gown with a huge trail spreading outward in the wind, filling the foreground. The s sky is sunset orange with balloons around, adding a dreamy, magical atmosphere. Capture the elegance, grandeur, and fairytale-like romance of the moment keep my face as it is no alteration high defination picture.
-                        </div>
-                        <button onclick="copyPrompt(this)" class="copy-button text-white font-medium py-2 px-4 rounded-lg shadow-sm w-full mt-4">
-                            Copy Prompt
-                        </button>
-                        <
-                        <div class="flex justify-center space-x-6 mt-4 pt-4">
-                            <button onclick="openInAiPlatform(this, 'gemini')" aria-label="Gemini">
-                                <img src="https://img.icons8.com/?size=100&id=rnK88i9FvAFO&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                            <button onclick="openInAiPlatform(this, 'chatgpt')" aria-label="ChatGPT">
-                                <img src="https://img.icons8.com/?size=100&id=ka3InxFU3QZa&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                            <button onclick="openInAiPlatform(this, 'perplexity')" aria-label="Perplexity">
-                                <img src="https://img.icons8.com/?size=100&id=5WrDC03cg9ua&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                        </div>
-                    </div>
-                </div>
-             -->
-
-
-                                                                                                                             <!-- Another Card for a Girl-29(new) -->
-                <!-- <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_10/Image-1.png", "./Assets/Image/Owmen/Card_Women_10/Image-2.png"]'>
-                    <div class="slider-container">
-                        <img class="slider-image w-full h-auto object-cover" src="./Assets/Image/Owmen/Card_Women_10/Image-1.png" alt="Girl in a Cafe">
-                        <button class="slider-nav-btn slider-prev-btn" onclick="prevSlide(this)">&#10094;</button>
-                        <button class="slider-nav-btn slider-next-btn" onclick="nextSlide(this)">&#10095;</button>
-                    </div>
-                    <div class="p-5 flex flex-col h-full">
-                        <p class="text-sm text-gray-500 font-medium mb-2">Prompt:</p>
-                        <div class="text-sm text-gray-700 leading-relaxed bg-gray-50 p-3 rounded-lg flex-grow overflow-y-auto max-h-24" data-full-prompt="Create a cinematic high defination photo of me in turkey with a panoramic city hot air balloons in the air in the background. The shot should be taken from a dramatic low angle. The woman is wearing a long, flowing silk ball gown with a huge trail spreading outward in the wind, filling the foreground. The s sky is sunset orange with balloons around, adding a dreamy, magical atmosphere. Capture the elegance, grandeur, and fairytale-like romance of the moment keep my face as it is no alteration high defination picture.">
-                            Create a cinematic high defination photo of me in turkey with a panoramic city hot air balloons in the air in the background. The shot should be taken from a dramatic low angle. The woman is wearing a long, flowing silk ball gown with a huge trail spreading outward in the wind, filling the foreground. The s sky is sunset orange with balloons around, adding a dreamy, magical atmosphere. Capture the elegance, grandeur, and fairytale-like romance of the moment keep my face as it is no alteration high defination picture.
-                        </div>
-                        <button onclick="copyPrompt(this)" class="copy-button text-white font-medium py-2 px-4 rounded-lg shadow-sm w-full mt-4">
-                            Copy Prompt
-                        </button>
-                        <
-                        <div class="flex justify-center space-x-6 mt-4 pt-4">
-                            <button onclick="openInAiPlatform(this, 'gemini')" aria-label="Gemini">
-                                <img src="https://img.icons8.com/?size=100&id=rnK88i9FvAFO&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                            <button onclick="openInAiPlatform(this, 'chatgpt')" aria-label="ChatGPT">
-                                <img src="https://img.icons8.com/?size=100&id=ka3InxFU3QZa&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                            <button onclick="openInAiPlatform(this, 'perplexity')" aria-label="Perplexity">
-                                <img src="https://img.icons8.com/?size=100&id=5WrDC03cg9ua&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                        </div>
-                    </div>
-                </div>
-             -->
-
-
-                                                                                                                             <!-- Another Card for a Girl-30(new) -->
-                <!-- <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_10/Image-1.png", "./Assets/Image/Owmen/Card_Women_10/Image-2.png"]'>
-                    <div class="slider-container">
-                        <img class="slider-image w-full h-auto object-cover" src="./Assets/Image/Owmen/Card_Women_10/Image-1.png" alt="Girl in a Cafe">
-                        <button class="slider-nav-btn slider-prev-btn" onclick="prevSlide(this)">&#10094;</button>
-                        <button class="slider-nav-btn slider-next-btn" onclick="nextSlide(this)">&#10095;</button>
-                    </div>
-                    <div class="p-5 flex flex-col h-full">
-                        <p class="text-sm text-gray-500 font-medium mb-2">Prompt:</p>
-                        <div class="text-sm text-gray-700 leading-relaxed bg-gray-50 p-3 rounded-lg flex-grow overflow-y-auto max-h-24" data-full-prompt="Create a cinematic high defination photo of me in turkey with a panoramic city hot air balloons in the air in the background. The shot should be taken from a dramatic low angle. The woman is wearing a long, flowing silk ball gown with a huge trail spreading outward in the wind, filling the foreground. The s sky is sunset orange with balloons around, adding a dreamy, magical atmosphere. Capture the elegance, grandeur, and fairytale-like romance of the moment keep my face as it is no alteration high defination picture.">
-                            Create a cinematic high defination photo of me in turkey with a panoramic city hot air balloons in the air in the background. The shot should be taken from a dramatic low angle. The woman is wearing a long, flowing silk ball gown with a huge trail spreading outward in the wind, filling the foreground. The s sky is sunset orange with balloons around, adding a dreamy, magical atmosphere. Capture the elegance, grandeur, and fairytale-like romance of the moment keep my face as it is no alteration high defination picture.
-                        </div>
-                        <button onclick="copyPrompt(this)" class="copy-button text-white font-medium py-2 px-4 rounded-lg shadow-sm w-full mt-4">
-                            Copy Prompt
-                        </button>
-                        <
-                        <div class="flex justify-center space-x-6 mt-4 pt-4">
-                            <button onclick="openInAiPlatform(this, 'gemini')" aria-label="Gemini">
-                                <img src="https://img.icons8.com/?size=100&id=rnK88i9FvAFO&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                            <button onclick="openInAiPlatform(this, 'chatgpt')" aria-label="ChatGPT">
-                                <img src="https://img.icons8.com/?size=100&id=ka3InxFU3QZa&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                            <button onclick="openInAiPlatform(this, 'perplexity')" aria-label="Perplexity">
-                                <img src="https://img.icons8.com/?size=100&id=5WrDC03cg9ua&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                        </div>
-                    </div>
-                </div>
-             -->
-
-                                                                                                                             <!-- Another Card for a Girl-31(new) -->
-                <!-- <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_10/Image-1.png", "./Assets/Image/Owmen/Card_Women_10/Image-2.png"]'>
-                    <div class="slider-container">
-                        <img class="slider-image w-full h-auto object-cover" src="./Assets/Image/Owmen/Card_Women_10/Image-1.png" alt="Girl in a Cafe">
-                        <button class="slider-nav-btn slider-prev-btn" onclick="prevSlide(this)">&#10094;</button>
-                        <button class="slider-nav-btn slider-next-btn" onclick="nextSlide(this)">&#10095;</button>
-                    </div>
-                    <div class="p-5 flex flex-col h-full">
-                        <p class="text-sm text-gray-500 font-medium mb-2">Prompt:</p>
-                        <div class="text-sm text-gray-700 leading-relaxed bg-gray-50 p-3 rounded-lg flex-grow overflow-y-auto max-h-24" data-full-prompt="Create a cinematic high defination photo of me in turkey with a panoramic city hot air balloons in the air in the background. The shot should be taken from a dramatic low angle. The woman is wearing a long, flowing silk ball gown with a huge trail spreading outward in the wind, filling the foreground. The s sky is sunset orange with balloons around, adding a dreamy, magical atmosphere. Capture the elegance, grandeur, and fairytale-like romance of the moment keep my face as it is no alteration high defination picture.">
-                            Create a cinematic high defination photo of me in turkey with a panoramic city hot air balloons in the air in the background. The shot should be taken from a dramatic low angle. The woman is wearing a long, flowing silk ball gown with a huge trail spreading outward in the wind, filling the foreground. The s sky is sunset orange with balloons around, adding a dreamy, magical atmosphere. Capture the elegance, grandeur, and fairytale-like romance of the moment keep my face as it is no alteration high defination picture.
-                        </div>
-                        <button onclick="copyPrompt(this)" class="copy-button text-white font-medium py-2 px-4 rounded-lg shadow-sm w-full mt-4">
-                            Copy Prompt
-                        </button>
-                        <
-                        <div class="flex justify-center space-x-6 mt-4 pt-4">
-                            <button onclick="openInAiPlatform(this, 'gemini')" aria-label="Gemini">
-                                <img src="https://img.icons8.com/?size=100&id=rnK88i9FvAFO&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                            <button onclick="openInAiPlatform(this, 'chatgpt')" aria-label="ChatGPT">
-                                <img src="https://img.icons8.com/?size=100&id=ka3InxFU3QZa&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                            <button onclick="openInAiPlatform(this, 'perplexity')" aria-label="Perplexity">
-                                <img src="https://img.icons8.com/?size=100&id=5WrDC03cg9ua&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                        </div>
-                    </div>
-                </div>
-             -->
-
-
-                                                                                                                             <!-- Another Card for a Girl-32(new) -->
-                <!-- <div class="card overflow-hidden" data-category="all girls" data-page="2" data-images='["./Assets/Image/Owmen/Card_Women_10/Image-1.png", "./Assets/Image/Owmen/Card_Women_10/Image-2.png"]'>
-                    <div class="slider-container">
-                        <img class="slider-image w-full h-auto object-cover" src="./Assets/Image/Owmen/Card_Women_10/Image-1.png" alt="Girl in a Cafe">
-                        <button class="slider-nav-btn slider-prev-btn" onclick="prevSlide(this)">&#10094;</button>
-                        <button class="slider-nav-btn slider-next-btn" onclick="nextSlide(this)">&#10095;</button>
-                    </div>
-                    <div class="p-5 flex flex-col h-full">
-                        <p class="text-sm text-gray-500 font-medium mb-2">Prompt:</p>
-                        <div class="text-sm text-gray-700 leading-relaxed bg-gray-50 p-3 rounded-lg flex-grow overflow-y-auto max-h-24" data-full-prompt="Create a cinematic high defination photo of me in turkey with a panoramic city hot air balloons in the air in the background. The shot should be taken from a dramatic low angle. The woman is wearing a long, flowing silk ball gown with a huge trail spreading outward in the wind, filling the foreground. The s sky is sunset orange with balloons around, adding a dreamy, magical atmosphere. Capture the elegance, grandeur, and fairytale-like romance of the moment keep my face as it is no alteration high defination picture.">
-                            Create a cinematic high defination photo of me in turkey with a panoramic city hot air balloons in the air in the background. The shot should be taken from a dramatic low angle. The woman is wearing a long, flowing silk ball gown with a huge trail spreading outward in the wind, filling the foreground. The s sky is sunset orange with balloons around, adding a dreamy, magical atmosphere. Capture the elegance, grandeur, and fairytale-like romance of the moment keep my face as it is no alteration high defination picture.
-                        </div>
-                        <button onclick="copyPrompt(this)" class="copy-button text-white font-medium py-2 px-4 rounded-lg shadow-sm w-full mt-4">
-                            Copy Prompt
-                        </button>
-                        <
-                        <div class="flex justify-center space-x-6 mt-4 pt-4">
-                            <button onclick="openInAiPlatform(this, 'gemini')" aria-label="Gemini">
-                                <img src="https://img.icons8.com/?size=100&id=rnK88i9FvAFO&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                            <button onclick="openInAiPlatform(this, 'chatgpt')" aria-label="ChatGPT">
-                                <img src="https://img.icons8.com/?size=100&id=ka3InxFU3QZa&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                            <button onclick="openInAiPlatform(this, 'perplexity')" aria-label="Perplexity">
-                                <img src="https://img.icons8.com/?size=100&id=5WrDC03cg9ua&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                        </div>
-                    </div>
-                </div>
-             -->
-
-
-
                 <!-- Card for Boy-2(new) -->
                 <div class="card overflow-hidden" data-category="all boys" data-page="2" data-images='["./Assets/Image/Men/Card_Men_2/Image_1.png", "./Assets/Image/Men/Card_Men_2/Image_2.png"]'>
                     <div class="slider-container">
@@ -2985,35 +2501,6 @@ Hyper-realistic full-body fashion portrait of a stylish 21 years old girl leanin
                         </div>
                     </div>
                 </div>
-                                                              <!-- Another Card for a Boy-18 (new) -->
-                <!-- <div class="card overflow-hidden" data-category="all boys" data-page="2" data-images='["./Assets/Image/Men/Card_Men_15/Image-1.png", "./Assets/Image/Men/Card_Men_15/Image-2.png"]'>
-                    <div class="slider-container">
-                        <img class="slider-image w-full h-auto object-cover" src="./Assets/Image/Men/Card_Men_15/Image-1.png" alt="A Man at a Temple">
-                        <button class="slider-nav-btn slider-prev-btn" onclick="prevSlide(this)">&#10094;</button>
-                        <button class="slider-nav-btn slider-next-btn" onclick="nextSlide(this)">&#10095;</button>
-                    </div>
-                    <div class="p-5 flex flex-col h-full">
-                        <p class="text-sm text-gray-500 font-medium mb-2">Prompt:</p>
-                        <div class="text-sm text-gray-700 leading-relaxed bg-gray-50 p-3 rounded-lg flex-grow overflow-y-auto max-h-24" data-full-prompt="A realistic photo of a young man sitting on a chair in a dark moody room, smoking a cigarette. The smoke rises into the air and forms the shape of a girl’s face, appearing like a memory or ghostly vision. The young man’s real face is unchanged and clearly visible, very sharp and detailed. The atmosphere is emotional, cinematic, and dramatic, with soft shadows and realistic lighting, giving a nostalgic and melancholic feeling. Ultra-realistic, photo-quality.">
-                            A realistic photo of a young man sitting on a chair in a dark moody room, smoking a cigarette. The smoke rises into the air and forms the shape of a girl’s face, appearing like a memory or ghostly vision. The young man’s real face is unchanged and clearly visible, very sharp and detailed. The atmosphere is emotional, cinematic, and dramatic, with soft shadows and realistic lighting, giving a nostalgic and melancholic feeling. Ultra-realistic, photo-quality.
-                        </div>
-                        <button onclick="copyPrompt(this)" class="copy-button text-white font-medium py-2 px-4 rounded-lg shadow-sm w-full mt-4">
-                            Copy Prompt
-                        </button>
-                
-                        <div class="flex justify-center space-x-6 mt-4 pt-4">
-                            <button onclick="openInAiPlatform(this, 'gemini')" aria-label="Gemini">
-                                <img src="https://img.icons8.com/?size=100&id=rnK88i9FvAFO&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                            <button onclick="openInAiPlatform(this, 'chatgpt')" aria-label="ChatGPT">
-                                <img src="https://img.icons8.com/?size=100&id=ka3InxFU3QZa&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                            <button onclick="openInAiPlatform(this, 'perplexity')" aria-label="Perplexity">
-                                <img src="https://img.icons8.com/?size=100&id=5WrDC03cg9ua&format=png&color=000000" alt="Gemini Icon" class="h-8 w-8 hover:opacity-80 transition-opacity" />
-                            </button>
-                        </div>
-                    </div>
-                </div> -->
             </div>
 
             <!-- Pagination for Images -->
@@ -3050,30 +2537,6 @@ Hyper-realistic full-body fashion portrait of a stylish 21 years old girl leanin
             </div>
         </div>
     </section>
-
-    <!-- Contact Modal (Initially Hidden) -->
-    <!-- <div id="contact-modal" class="modal">
-        <div class="modal-content">
-            <span class="close-button text-gray-600 dark:text-gray-400" onclick="closeContactForm()">&times;</span>
-            <h2 class="text-2xl font-bold text-gray-800 mb-4">Contact Us</h2>
-            <form id="contact-form" class="space-y-4">
-                <div>
-                    <label for="name" class="block text-gray-700 font-semibold mb-1">Name</label>
-                    <input type="text" id="name" name="name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400" placeholder="Your Name" required>
-                </div>
-                <div>
-                    <label for="email" class="block text-gray-700 font-semibold mb-1">Email</label>
-                    <input type="email" id="email" name="email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400" placeholder="your.email@example.com" required>
-                </div>
-                <div>
-                    <label for="message" class="block text-gray-700 font-semibold mb-1">Message</label>
-                    <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400" placeholder="Your Message..." required></textarea>
-                </div>
-                <button type="submit" class="w-full px-4 py-2 bg-gray-800 text-white rounded-lg font-semibold hover:bg-gray-900 transition-colors">Send Message</button>
-            </form>
-        </div>
-    </div> -->
-
        
     <div id="contact-modal" class="modal">
     <div class="modal-content">
@@ -3156,304 +2619,6 @@ Hyper-realistic full-body fashion portrait of a stylish 21 years old girl leanin
     </p>
   </div>
 </footer>
-
-
-    <script>
-        const cardsPerPage = 6;
-        let currentPage = {
-            images: 1,
-            videos: 1,
-            trending: 1
-        };
-        let currentCategory = {
-            images: 'all',
-            videos: 'all',
-            trending: 'all'
-        };
-
-        const mainSections = {
-            images: document.getElementById('images-section'),
-            videos: document.getElementById('videos-section'),
-            trending: document.getElementById('trending-section')
-        };
-        const paginations = {
-            images: document.getElementById('image-pagination'),
-            videos: document.getElementById('video-pagination'),
-            trending: document.getElementById('trending-pagination')
-        };
-        const mainTabs = {
-            images: document.getElementById('main-images-tab'),
-            videos: document.getElementById('main-videos-tab'),
-            trending: document.getElementById('main-trending-tab')
-        };
-        const subTabs = {
-            images: {
-                all: document.getElementById('all-images-tab'),
-                boys: document.getElementById('boys-images-tab'),
-                girls: document.getElementById('girls-images-tab')
-            },
-            videos: {
-                all: document.getElementById('all-videos-tab'),
-                boys: document.getElementById('boys-videos-tab'),
-                girls: document.getElementById('girls-videos-tab')
-            },
-            trending: {} // Trending section now has no sub-tabs
-        };
-
-        const helpSection = document.getElementById('help-section');
-        const videosCategoryTabs = document.getElementById('videos-tabs-container');
-        const imagesCategoryTabs = document.getElementById('images-tabs-container');
-        const contactModal = document.getElementById('contact-modal');
-        const themeToggle = document.getElementById('theme-toggle');
-        
-        function setActiveTab(button) {
-            document.querySelectorAll('#main-tabs-container .tab-button').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            if (button) {
-                button.classList.add('active');
-            }
-        }
-        
-        function setActiveSubTab(section, category) {
-            const subTabContainer = document.getElementById(`${section}-tabs-container`);
-            if (subTabContainer) {
-                subTabContainer.querySelectorAll('.tab-button').forEach(btn => {
-                    btn.classList.remove('active');
-                });
-                const activeSubTab = subTabContainer.querySelector(`#${category}-${section}-tab`);
-                if (activeSubTab) {
-                    activeSubTab.classList.add('active');
-                }
-            }
-        }
-        
-        function showSection(sectionId) {
-            // Hide all main content sections and their containers
-            if (mainSections.trending) mainSections.trending.classList.add('hidden');
-            if (mainSections.videos) mainSections.videos.classList.add('hidden');
-            if (mainSections.images) mainSections.images.classList.add('hidden');
-            if (helpSection) helpSection.classList.add('hidden');
-            if (contactModal) contactModal.style.display = 'none';
-
-            // Hide all sub-tabs and paginations
-            if (paginations.trending) paginations.trending.classList.add('hidden');
-            if (paginations.videos) paginations.videos.classList.add('hidden');
-            if (paginations.images) paginations.images.classList.add('hidden');
-            if (imagesCategoryTabs) imagesCategoryTabs.classList.add('hidden');
-            if (videosCategoryTabs) videosCategoryTabs.classList.add('hidden');
-
-            // Show the requested section
-            if (mainSections[sectionId]) {
-                mainSections[sectionId].classList.remove('hidden');
-                if (paginations[sectionId]) paginations[sectionId].classList.remove('hidden');
-                
-                if (sectionId === 'trending') {} // No sub-tabs for trending
-                if (sectionId === 'videos' && videosCategoryTabs) videosCategoryTabs.classList.remove('hidden');
-                if (sectionId === 'images' && imagesCategoryTabs) imagesCategoryTabs.classList.remove('hidden');
-                
-                setActiveTab(mainTabs[sectionId]);
-                filterCards(sectionId, currentCategory[sectionId], currentPage[sectionId]);
-                if (sectionId === 'images' || sectionId === 'videos') {
-                     setActiveSubTab(sectionId, currentCategory[sectionId]);
-                }
-            } else if (sectionId === 'help') {
-                if (helpSection) helpSection.classList.remove('hidden');
-                setActiveTab(null);
-            } else if (sectionId === 'contact') {
-                openContactForm();
-                setActiveTab(null);
-            } else if (sectionId === 'home') {
-                // Default to trending for 'home'
-                showSection('trending');
-            }
-        }
-
-        function openContactForm() {
-            if (contactModal) contactModal.style.display = 'flex';
-            if (document.body.classList.contains('dark')) {
-                contactModal.querySelector('.modal-content').classList.add('dark');
-            } else {
-                contactModal.querySelector('.modal-content').classList.remove('dark');
-            }
-        }
-
-        function closeContactForm() {
-            if (contactModal) contactModal.style.display = 'none';
-        }
-
-        function filterCards(section, category, page) {
-            const container = mainSections[section];
-            if (!container) return;
-            const cards = Array.from(container.querySelectorAll('.card'));
-            
-            let filteredCards = cards;
-            if (category !== 'all') {
-                filteredCards = cards.filter(card => {
-                    const categories = card.dataset.category.split(' ');
-                    return categories.includes(category);
-                });
-            }
-            
-            const totalPages = Math.ceil(filteredCards.length / cardsPerPage);
-            
-            cards.forEach(card => {
-                card.classList.add('hidden');
-            });
-
-            const start = (page - 1) * cardsPerPage;
-            const end = start + cardsPerPage;
-
-            for (let i = start; i < end && i < filteredCards.length; i++) {
-                filteredCards[i].classList.remove('hidden');
-            }
-            
-            updatePaginationButtons(section, page, totalPages);
-        }
-
-        function updatePaginationButtons(section, activePage, totalPages) {
-            const paginationContainer = paginations[section];
-            if (!paginationContainer) return;
-
-            paginationContainer.innerHTML = '';
-            
-            if (totalPages > 1) {
-                for (let i = 1; i <= totalPages; i++) {
-                    const button = document.createElement('button');
-                    button.dataset.page = i;
-                    button.textContent = i;
-                    button.className = `px-5 py-2 rounded-lg transition-colors ${i === activePage ? 'bg-gray-700 text-white dark:bg-gray-700 dark:text-gray-100' : 'bg-gray-300 text-gray-700 hover:bg-gray-400 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600'}`;
-                    paginationContainer.appendChild(button);
-                }
-            }
-        }
-        
-        function copyPrompt(buttonElement) {
-            const promptDiv = buttonElement.closest('.card').querySelector('[data-full-prompt]');
-            const textToCopy = promptDiv.dataset.fullPrompt;
-
-            const tempTextarea = document.createElement('textarea');
-            tempTextarea.value = textToCopy;
-            document.body.appendChild(tempTextarea);
-            tempTextarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempTextarea);
-
-            const toast = document.getElementById('toast');
-            if (toast) {
-                toast.classList.remove('opacity-0');
-                toast.classList.add('opacity-100');
-
-                setTimeout(() => {
-                    toast.classList.remove('opacity-100');
-                    toast.classList.add('opacity-0');
-                }, 2000);
-            }
-        }
-        window.copyPrompt = copyPrompt;
-
-        function openInAiPlatform(buttonElement, platform) {
-            const promptDiv = buttonElement.closest('.card').querySelector('[data-full-prompt]');
-            const prompt = promptDiv.dataset.fullPrompt;
-            const encodedPrompt = encodeURIComponent(prompt);
-            let url = '';
-
-            switch (platform) {
-                case 'gemini':
-                    url = `https://gemini.google.com/app?prompt=${encodedPrompt}`;
-                    break;
-                case 'chatgpt':
-                    url = `https://chat.openai.com/?prompt=${encodedPrompt}`;
-                    break;
-                case 'perplexity':
-                    url = `https://www.perplexity.ai/search?q=${encodedPrompt}`;
-                    break;
-            }
-            
-            if (url) {
-                window.open(url, '_blank');
-            }
-        }
-        window.openInAiPlatform = openInAiPlatform;
-        window.openContactForm = openContactForm;
-        window.closeContactForm = closeContactForm;
-        
-        // Slider functionality
-        function nextSlide(button) {
-            const card = button.closest('.card');
-            const sliderImage = card.querySelector('.slider-image');
-            const images = JSON.parse(card.dataset.images);
-            let currentSlide = parseInt(card.dataset.currentSlide || 0);
-
-            currentSlide = (currentSlide + 1) % images.length;
-            sliderImage.src = images[currentSlide];
-            card.dataset.currentSlide = currentSlide;
-        }
-
-        function prevSlide(button) {
-            const card = button.closest('.card');
-            const sliderImage = card.querySelector('.slider-image');
-            const images = JSON.parse(card.dataset.images);
-            let currentSlide = parseInt(card.dataset.currentSlide || 0);
-
-            currentSlide = (currentSlide - 1 + images.length) % images.length;
-            sliderImage.src = images[currentSlide];
-            card.dataset.currentSlide = currentSlide;
-        }
-        window.nextSlide = nextSlide;
-        window.prevSlide = prevSlide;
-
-
-        document.addEventListener('DOMContentLoaded', () => {
-            
-            // Event listeners for main tabs
-            if (mainTabs.trending) mainTabs.trending.addEventListener('click', () => showSection('trending'));
-            if (mainTabs.videos) mainTabs.videos.addEventListener('click', () => showSection('videos'));
-            if (mainTabs.images) mainTabs.images.addEventListener('click', () => showSection('images'));
-
-            // Event listeners for sub-tabs
-            for (const section in subTabs) {
-                if (subTabs[section]) {
-                    for (const category in subTabs[section]) {
-                        if (subTabs[section][category]) {
-                            subTabs[section][category].addEventListener('click', () => {
-                                currentCategory[section] = category;
-                                currentPage[section] = 1;
-                                setActiveSubTab(section, category);
-                                filterCards(section, category, currentPage[section]);
-                            });
-                        }
-                    }
-                }
-            }
-
-            // Event listeners for pagination
-            for (const section in paginations) {
-                if (paginations[section]) {
-                    paginations[section].addEventListener('click', (e) => {
-                        if (e.target.tagName === 'BUTTON') {
-                            const page = parseInt(e.target.dataset.page);
-                            currentPage[section] = page;
-                            filterCards(section, currentCategory[section], currentPage[section]);
-                        }
-                    });
-                }
-            }
-            
-            // Initial view: Load Trending section by default
-            showSection('trending');
-            
-            // Theme toggle functionality
-            const themeToggle = document.getElementById('theme-toggle');
-            if (themeToggle) {
-                themeToggle.addEventListener('click', () => {
-                    document.body.classList.toggle('dark');
-                    themeToggle.classList.toggle('dark-active');
-                    const contactModalContent = document.getElementById('contact-modal').querySelector('.modal-content');
-                    if (contactModalContent) contactModalContent.classList.toggle('dark');
-                });
-            }
-        });
-    </script>
+<script src="script.js"></script>
 </body>
 </html>
